@@ -1,0 +1,20 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="pdao" class="org.example.dao.PersonDaoImpl"/>
+    <bean id="ps" class="org.example.service.PersonServiceImpl">
+        <constructor-arg ref="pdao"/>
+    </bean>
+
+    <bean id="phdao" class="org.example.dao.PhoneDaoImpl"/>
+    <bean id="phs" class="org.example.service.PhoneServiceImpl">
+        <constructor-arg ref="phdao"/>
+    </bean>
+
+    <bean id="prdao" class="org.example.dao.ProductDaoImpl"/>
+    <bean id="prs" class="org.example.service.ProductServiceImpl">
+        <constructor-arg ref="prdao"/>
+    </bean>
+</beans>
